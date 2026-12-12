@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zero-vault"
+version = "1.0.0"
+description = "Zero-knowledge secret & .env manager with scoped RBAC API and SHA-256 hash-chained audit log"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Brain Kolawole" },
+]
+keywords = ["cryptography", "secrets", "vault", "zero-knowledge", "dotenv", "audit-log", "security"]
+dependencies = []
+
+[project.optional-dependencies]
+aesgcm = ["cryptography>=42.0.0"]
+
+[project.scripts]
+zero-vault = "zero_vault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zero_vault*"]
